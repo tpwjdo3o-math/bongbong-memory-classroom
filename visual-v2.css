@@ -1,4 +1,9 @@
 /* Revised exhibition scene. Student images always use the fixed template masks. */
+@font-face{font-family:"Bongbong Jua";src:url("assets/fonts/Jua-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{font-family:"Bongbong Jua","Malgun Gothic",sans-serif}
+body,button,input,select{font-family:"Bongbong Jua","Malgun Gothic",sans-serif}
+.brand,h1,h2,nav button,.button,button,.chalk-title strong{font-family:"Bongbong Jua","Malgun Gothic",sans-serif;font-weight:400}
+.brand{letter-spacing:.02em}h1,h2{letter-spacing:0!important}.panel p{line-height:1.8}
 #furniture{z-index:1!important}#actors{z-index:2!important}#manual-canvas{max-height:none!important;object-fit:fill!important}
 .scene #room{display:none}.scene .room-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{background:#987044}
 .chalk-title{position:absolute;left:34.8%;top:13.5%;width:35.5%;text-align:center;color:#fff1cc;transform:rotate(-.25deg);text-shadow:0 0 2px #fdf1c970;display:flex;align-items:center;flex-direction:column;gap:5px}.chalk-title strong{font-size:clamp(8px,2.25vw,36px);letter-spacing:.04em;font-weight:700}.chalk-title span{font-size:clamp(4px,.9vw,15px);letter-spacing:.02em}

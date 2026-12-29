@@ -1,5 +1,9 @@
 # 시각 자료 출처
 
+## 화면 글꼴
+
+Jua(주아체), Copyright 2018 The Jua Project Authors. SIL Open Font License 1.1에 따라 원본 TTF와 라이선스를 assets/fonts/에 함께 보관하고 자체 호스팅한다. [공식 배포](https://github.com/google/fonts/tree/main/ofl/jua), [라이선스](https://github.com/google/fonts/blob/main/ofl/jua/OFL.txt). 화면 제목·버튼·안내에 적용하며 스캔한 손글씨 이미지는 변경하지 않는다.
+
 ## 학생 캐릭터·도안
 
 사용자 제공 PDF 5쪽만 사용했다. `BBH01`~`BBH05` mask 및 original PNG는 해당 PDF의 픽셀을 추출해 고정 alpha를 적용한 파생 자료다. 캐릭터를 생성형 모델로 다시 그리지 않았다. 원본 RGB를 보존하며 촬영 보정에는 통상적인 보간이 들어간다. 공개 재배포 허용 여부는 미확인이다.

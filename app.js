@@ -8,13 +8,13 @@ let previousIntro = null, scanSource=null, pendingCutouts=null, manualPoints=[],
 $('guides').hidden=true;
 const positions = Array.from({length:25},(_,i)=>{
   const row=Math.floor(i/5),scale=.76+row*.055;
-  return{x:800+(i%5-2)*238*scale,y:515+row*67,scale};
+  return{x:800+(i%5-2)*252*scale,y:510+row*68,scale};
 });
 positions.push(...Array.from({length:5},(_,i)=>({x:1430,y:510+i*67,scale:.78+i*.055})));
 for (const [index,{x,y}] of positions.entries()) {
   if(index<25){
     const desk=new Image();desk.src='assets/student-desk-v2.png';desk.alt='';desk.className='desk-sprite';desk.dataset.seat=String(index+1);
-    desk.style.left=`${x/16}%`;desk.style.top=`${(y+32)/9}%`;desk.style.width=`${8.8*positions[index].scale}%`;desk.style.zIndex=String(Math.floor(index/5)*10+1);$('furniture').append(desk);
+    desk.style.left=`${x/16}%`;desk.style.top=`${(y+20)/9}%`;desk.style.width=`${11.8*positions[index].scale}%`;desk.style.zIndex=String(Math.floor(index/5)*10+1);$('furniture').append(desk);
   }
   const guide = document.createElement('span');
   guide.className = `guide ${index>=25?'walker':''}`;
