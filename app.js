@@ -1,10 +1,12 @@
 import { Exhibition } from './exhibition.js';
 import { validateLayout } from './scan-layout.js';
 import { decodePhoto, detectCard, extractCutouts } from './scanner.js';
+import { CameraScanner } from './camera.js';
 const $ = id => document.getElementById(id);
 let exhibition = new Exhibition();
 let objectUrls = [];
 let previousIntro = null, scanSource=null, pendingCutouts=null, manualPoints=[], demoMode=false;
+let camera=null;
 $('guides').hidden=true;
 const positions = Array.from({length:25},(_,i)=>{
   const row=Math.floor(i/5),scale=.76+row*.055;
@@ -24,6 +26,7 @@ for (const [index,{x,y}] of positions.entries()) {
 function changePage(name) {
   const allowed = ['classroom','templates','scan','admin'];
   if (!allowed.includes(name)) name = 'classroom';
+  if(name!=='scan'&&camera){camera.stop();$('camera-controls').hidden=true;}
   for (const page of document.querySelectorAll('.page')) page.hidden = page.id !== name;
   for (const button of document.querySelectorAll('[data-page]')) {
     if (button.dataset.page === name) button.setAttribute('aria-current','page');
@@ -59,6 +62,37 @@ async function finishExtraction(points,template){
   $('cutout-preview').hidden=false;$('manual-area').hidden=true;
   $('scan-status').textContent=`${template.id} · 종이 배경과 QR을 제외했습니다. 흰 부분·손글씨·발·장식이 잘 보이는지 확인하세요.`;
 }
+camera=new CameraScanner($('camera-video'),globalThis.BONGBONG_LAYOUT,{
+ onStatus:message=>{$('camera-status').textContent=message;},
+ isPaused:()=>!!pendingCutouts||$('extract-work').disabled,
+ onCapture:async(source,result,isCurrent)=>{
+  $('extract-work').disabled=true;
+  try{
+   const cutouts=await extractCutouts(source,result.points,result.template,globalThis.BONGBONG_LAYOUT);
+   if(!isCurrent())return;
+   scanSource=source;pendingCutouts=cutouts;$('cutout-character').src=cutouts.character;$('cutout-speech').src=cutouts.speech;
+   $('cutout-preview').hidden=false;$('manual-area').hidden=true;
+   $('scan-status').textContent=`${result.template.name} 자동 촬영 완료 · 봉봉이와 손글씨 말풍선만 추출했어요. 확인 후 아래 버튼을 누르세요.`;
+  }finally{$('extract-work').disabled=false;}
+ }
+});
+$('start-camera').addEventListener('click',async()=>{
+ $('start-camera').disabled=true;$('camera-controls').hidden=false;
+ try{await camera.start();}
+ catch(error){camera.stop();$('camera-controls').hidden=true;$('camera-status').textContent=error.name==='NotAllowedError'?'카메라 권한을 허용해 주세요. 허용할 수 없으면 아래 사진 업로드를 사용하세요.':`카메라를 열지 못했어요: ${error.message}`;}
+ finally{$('start-camera').disabled=false;}
+});
+$('stop-camera').addEventListener('click',()=>{camera.stop();$('camera-controls').hidden=true;$('camera-status').textContent='카메라를 껐어요.';});
+$('capture-camera').addEventListener('click',async()=>{
+ if(!camera.stream||$('extract-work').disabled)return;
+ $('extract-work').disabled=true;pendingCutouts=null;$('cutout-preview').hidden=true;
+ try{
+  camera.gate.locked=true;scanSource=camera.frame();manualPoints=[];
+  const result=await detectCard(scanSource,globalThis.BONGBONG_LAYOUT);await finishExtraction(result.points,result.template);
+ }catch(error){if(scanSource){$('manual-area').hidden=false;drawManual();}$('scan-status').textContent=`${error.message} QR 중심을 직접 지정할 수도 있어요.`;}
+ finally{$('extract-work').disabled=false;}
+});
+addEventListener('pagehide',()=>camera?.stop());
 function drawManual(){
   const c=$('manual-canvas');c.width=scanSource.width;c.height=scanSource.height;const ctx=c.getContext('2d');ctx.drawImage(scanSource,0,0);
   for(const [i,[x,y]] of manualPoints.entries()){ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle='#d54d28';ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.fillText(['TL','TR','BL','BR'][i],x+16,y);}
@@ -76,7 +110,8 @@ $('add-work').addEventListener('click',()=>{
   if(demoMode){exhibition=new Exhibition();demoMode=false;}
   if(exhibition.archive.size>=100){$('scan-status').textContent='로컬 미리보기 100개 제한입니다. 초기화 후 다시 확인하세요.';return;}
   exhibition.enqueue({id:crypto.randomUUID(),...pendingCutouts});pendingCutouts=null;
-  $('cutout-preview').hidden=true;$('preview-form').reset();manualPoints=[];location.hash='classroom';
+  $('cutout-preview').hidden=true;$('preview-form').reset();manualPoints=[];if(!camera.stream)location.hash='classroom';
+  $('scan-status').textContent='이 기기 미리보기에 추가했어요. 카드를 치운 뒤 다음 카드를 놓아 주세요. TV 실시간 전송은 아직 연결되지 않았습니다.';
   $('status').textContent='봉봉이와 말풍선 누끼만 교실에 넣었어요. 이 기기에서만 확인하는 미리보기입니다.';render();
 });
 $('show-demo').addEventListener('click',()=>{
