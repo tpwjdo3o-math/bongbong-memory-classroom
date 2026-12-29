@@ -2,6 +2,12 @@
 
 우리의 2026, 함께여서 빛났던 순간들.
 
+웹 미리보기: **https://tpwjdo3o-math.github.io/bongbong-memory-classroom/**
+
+공개 저장소: https://github.com/tpwjdo3o-math/bongbong-memory-classroom
+
+배포된 버전도 시제품이다. 현재 사진 처리와 전시는 같은 브라우저에서만 동작하며 Firebase 실시간 연동·관리자 인증·카메라 자동 촬영은 연결되지 않았다. [배포 기록](docs/deployment.md).
+
 2026학년도 학교축제에서 직접 색칠한 봉봉이와 손글씨 작품을 전시하기 위한 프로젝트다. 현재는 **교실 V2와 사진 파일 누끼 추출을 개발 중인 로컬 시제품**이다. 실제 축제 운영이 가능한 완성본은 아니다.
 
 ## 지금 실행하기
