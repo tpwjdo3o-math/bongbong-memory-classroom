@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245746"><title>봉봉이의 추억교실</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="visual-v2.css"><script defer src="assets/scan-layout-data.js"></script><script defer src="assets/mask-data.js"></script><script defer src="vendor/jsQR.js"></script><script defer src="app.bundle.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#classroom"><span class="brand-icon" aria-hidden="true">2026</span><span>봉봉이의 추억교실<small>우리의 2026, 함께여서 빛났던 순간들</small></span></a>
+    <span class="pill">누끼 추출 · 전시 시제품</span>
+  </header>
+  <nav aria-label="화면 선택">
+    <button data-page="classroom" aria-current="page">교실 전시</button>
+    <button data-page="templates">도안과 인쇄</button>
+    <button data-page="scan">스캔·누끼</button>
+    <button data-page="admin">운영 준비</button>
+  </nav>
+  <main>
+    <section id="classroom" class="page">
+      <div class="section-heading"><div><p class="eyebrow">OUR LITTLE CLASSROOM</p><h1>우리의 추억이 모이는 곳</h1><p>책상 25자리와 통로 5자리. 봉봉이를 기다리는 겨울 교실이에요.</p></div><button id="fullscreen">전시 전체화면 ↗</button></div>
+      <div class="exhibition-shell" id="exhibition-shell">
+        <div class="scene" id="scene" role="img" aria-label="칠판, 겨울 창문, 출입문과 책상 25개가 있는 교실. 번호 표시는 캐릭터가 아닌 배치 안내입니다.">
+          <img class="room-art" src="assets/classroom-winter-v2.png" alt=""><div class="chalk-title"><strong>봉봉이의 추억교실</strong><span>우리의 2026, 함께여서 빛났던 순간들</span></div><div id="furniture" aria-hidden="true"></div>
+          <div id="guides" aria-hidden="true"></div><div id="actors" aria-hidden="true"></div>
+          <div id="intro" hidden><span class="pill">새로운 추억이 도착했어요</span><img id="intro-character" alt="등록한 봉봉이"><img id="intro-speech" alt="직접 쓴 메시지" hidden></div>
+          <div class="scene-note">2026 SCHOOL FESTIVAL <span>봉봉이와 말풍선 누끼 · 로컬 미리보기</span></div>
+        </div>
+        <footer class="exhibition-footer"><span>제작: 갓세정선생님</span><span id="scene-count">교실 0 / 30 · 대기 0</span></footer>
+      </div>
+      <div class="workspace">
+        <article class="panel"><p class="eyebrow">OUR COLORED MEMORIES</p><h2>종이에서 나온 봉봉이와 손글씨</h2><p>스캔한 카드에서 봉봉이와 말풍선만 각각 누끼를 따서 교실에 넣어요. 흰 몸통과 직접 칠한 색, 손글씨는 그대로 보존합니다.</p><a class="button primary" href="#scan">카드 사진으로 누끼 따기 →</a><button id="show-demo">원본 누끼 30자리 배치 보기</button><p class="muted">배치 예시는 제공된 색칠 전 원본을 반복 사용합니다. 실제 학생 작품이나 등록 결과가 아닙니다.</p></article>
+        <article class="panel"><p class="eyebrow">CLASSROOM CHECK</p><h2>자리와 움직임 확인</h2><label class="check"><input type="checkbox" id="show-guides"> 30개 자리 번호 표시</label><label class="check"><input type="checkbox" id="motion" checked> 가벼운 움직임 켜기</label><p>01–25는 5행 5열 책상 자리, 26–30은 통로 자리입니다. 번호는 배치 안내이며 실제 작품이 아닙니다.</p><button id="reset">미리보기 초기화</button><p id="status" role="status" aria-live="polite">직접 제작하신 봉봉이를 기다리고 있어요.</p></article>
+      </div>
+    </section>
+    <section id="templates" class="page" hidden>
+      <div class="section-heading"><div><p class="eyebrow">COLOR YOUR MEMORIES</p><h1>다섯 가지 마음, 한 장의 추억</h1><p>보내주신 PDF 원본을 그대로 사용합니다. A4 가로 · 실제 크기 100% · 가운데를 잘라 한 장씩 스캔해요.</p></div><a class="button primary" href="assets/coloring-templates.pdf" target="_blank" rel="noopener">원본 PDF 열기 / 인쇄 ↗</a></div>
+      <div class="notice">이 미리보기 이미지를 인쇄하지 마세요. 인쇄는 위 PDF 원본으로 진행하세요. QR과 여백을 색칠하거나 자르지 마세요.</div>
+      <div id="template-gallery" class="template-gallery"></div>
+      <article class="panel"><h2>스캔 좌표 기준</h2><p>원점은 잘라낸 카드의 왼쪽 위입니다. 아래 사각형 값은 x, y, 가로, 세로 순서이며 단위는 mm입니다.</p><div class="table-wrap"><table><thead><tr><th>항목</th><th>규격</th></tr></thead><tbody id="layout-details"></tbody></table></div><p id="layout-status" role="status">JSON 규격을 확인하고 있습니다.</p><a href="assets/scan-layout.json" download>스캔 규격 JSON 받기</a></article>
+    </section>
+    <section id="scan" class="page" hidden>
+      <div class="section-heading"><div><p class="eyebrow">FROM PAPER TO OUR CLASSROOM</p><h1>봉봉이와 말풍선만 쏙</h1><p>반으로 자른 카드 한 장을 촬영한 사진을 넣어 주세요. QR 네 개로 기울기를 맞춘 다음, 원본 윤곽으로 누끼를 따요.</p></div><span class="pill">사진 파일 추출 구현 · 기기간 전송 미연결</span></div>
+      <article class="panel narrow"><form id="preview-form"><label>스캔한 카드 사진 <input id="character-file" type="file" accept="image/png,image/jpeg,image/webp" required></label><button class="primary" id="extract-work">봉봉이·말풍선 추출하기</button></form><p class="muted">카드 한 장만 촬영하세요. A4 전체 사진은 QR이 중복되므로 반으로 자른 뒤 다시 촬영해 주세요. 사진은 이 브라우저 안에서 처리합니다.</p><p id="scan-status" role="status" aria-live="polite">카드 사진에서 QR 네 개를 찾습니다. 실물 태블릿 촬영 검증은 아직 필요합니다.</p>
+      <div id="manual-area" hidden><h2>QR 중심을 직접 지정하기</h2><label>도안 선택 <select id="manual-template"><option value="BBH01">BBH01 안녕 봉봉이</option><option value="BBH02">BBH02 사랑해 봉봉이</option><option value="BBH03">BBH03 고마워 봉봉이</option><option value="BBH04">BBH04 응원 봉봉이</option><option value="BBH05">BBH05 신나는 봉봉이</option></select></label><p>도안의 방향을 기준으로 QR의 중심을 왼쪽 위(TL) → 오른쪽 위(TR) → 왼쪽 아래(BL) → 오른쪽 아래(BR) 순으로 눌러 주세요. 종이 끝 모서리가 아닙니다.</p><canvas id="manual-canvas" aria-label="QR 중심 네 점을 지정할 카드 사진"></canvas><button id="manual-reset" type="button">지정한 점 다시 찍기</button></div>
+      <div id="cutout-preview" hidden><h2>종이 배경 없이, 이렇게 보여요</h2><div class="cutout-grid"><figure class="checker"><img id="cutout-character" alt="종이와 QR을 제거한 봉봉이 누끼"><figcaption>봉봉이 · 흰 몸통 보존</figcaption></figure><figure class="checker speech-check"><img id="cutout-speech" alt="손글씨를 그대로 보존한 말풍선 누끼"><figcaption>말풍선 · 실제 손글씨</figcaption></figure></div><p>발·꼬리·장식이 빠지지 않았는지 확인한 뒤 교실에 넣어 주세요. 현재는 이 기기에서만 보이며 Firebase 전송은 아직 연결되지 않았습니다.</p><button class="primary" id="add-work" type="button">누끼 두 개를 교실에 미리보기</button><button id="rescan" type="button">다른 사진으로 다시 하기</button></div></article>
+    </section>
+    <section id="admin" class="page" hidden><article class="panel narrow"><p class="eyebrow">FESTIVAL DESK</p><h1>운영 화면 준비</h1><p>아직 관리자 인증과 서버가 연결되지 않았습니다. 아래 값은 현재 브라우저의 미리보기 상태이며, 태블릿 접속 상태가 아닙니다.</p><dl class="stats"><div><dt>로컬 미리보기</dt><dd id="local-total">0</dd></div><div><dt>교실</dt><dd id="local-active">0</dd></div><div><dt>대기</dt><dd id="local-queue">0</dd></div></dl><p>계획: 교사 인증, 작품 승인·숨김·다운로드, 전시 설정, 기기 연결 확인, 삭제 재확인.</p><a href="docs/design.md">구현 단계와 운영 준비 보기</a></article></section>
+  </main>
+  <footer class="site-footer">제작: 갓세정선생님 <span>봉봉이의 추억교실 · 2026</span></footer>
+</body>
+</html>
